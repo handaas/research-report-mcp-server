@@ -113,7 +113,7 @@ python server/mcp_server.py streamable-http
 - `rpType` (可选): 报告类型
 - `rpPublishDateStart` / `rpPublishDateEnd` (可选): 发布日期区间，格式YYYY-MM-DD
 - `pageIndex` (可选): 页码，从1开始
-- `pageSize` (可选): 每页条数，最大50
+- `pageSize` (可选): 每页条数，默认10，最大10
 
 **返回值**:
 - `total`: 符合条件的研报总数
@@ -151,7 +151,7 @@ python server/mcp_server.py streamable-http
 
 1. **研报ID要求**: 详情查询必须使用研报搜索结果中的 `reportId`。
 2. **日期校验**: 发布起始日期不能晚于截止日期。
-3. **API限制**: 分页查询一页最多获取50条数据。
+3. **API限制**: 分页查询一页最多获取10条数据。
 4. **文件边界**: Tool只返回来源链接元数据，不打开、购买、下载或解析研报文件。
 5. **内容立场**: 研报观点属于原发布机构，不代表MCP服务立场。
 

@@ -123,7 +123,7 @@ def _unwrap_backend_data(result: Any) -> Any:
     return result.get("data")
 
 
-def _pagination_error(page_index: int, page_size: int, maximum: int = 50) -> dict[str, Any] | None:
+def _pagination_error(page_index: int, page_size: int, maximum: int = 10) -> dict[str, Any] | None:
     if page_index < 1:
         return {"error": "pageIndex 必须大于等于 1", "parameter": "pageIndex"}
     if page_size < 1 or page_size > maximum:
@@ -188,7 +188,7 @@ def _date_range_error(
     title="行业研报检索",
     description=(
         "按研报标题关键词、发布机构、研究行业、报告类型和发布日期区间检索研报。"
-        "rpKeyword 与 rpOrgName 支持模糊搜索，日期格式为 YYYY-MM-DD；pageSize 最大 50，"
+        "rpKeyword 与 rpOrgName 支持模糊搜索，日期格式为 YYYY-MM-DD；pageSize 最大 10，"
         "返回 reportId 供详情查询。"
     ),
     annotations=READ_ONLY_TOOL,
