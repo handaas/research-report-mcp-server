@@ -17,7 +17,7 @@ from mcp.types import ToolAnnotations
 load_dotenv()
 
 mcp = FastMCP(
-    "研报：行业研报检索",
+    "行业研报检索",
     instructions='先按关键词、机构、行业、类型或发布时间检索研报，再使用返回的 reportId 查询研报详情和来源链接元数据。',
     dependencies=["python-dotenv", "requests"],
 )

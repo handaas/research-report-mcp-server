@@ -16,7 +16,7 @@ SPEC.loader.exec_module(server)
 class ContractTests(TestCase):
     def test_registered_tools_and_annotations(self) -> None:
         tools = asyncio.run(server.mcp.list_tools())
-        self.assertEqual(server.mcp.name, '研报：行业研报检索')
+        self.assertEqual(server.mcp.name, '行业研报检索')
         self.assertEqual({tool.name for tool in tools}, {'research_report_search', 'research_report_detail'})
         for tool in tools:
             self.assertEqual(tool.outputSchema.get("type"), "object")
